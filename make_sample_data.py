@@ -1,34 +1,34 @@
-"""Generate a SYNTHETIC well log (data/sample_well.las) for demo and testing.
+"""Generate SYNTHETIC well log data (data/sample_well.las) for demo and testing.
 
-This is made-up data, not a real well. Run:  python make_sample_data.py
+This is made-up data, not a real well. Run: python make_sample_data.py
 """
 
 import lasio
 import numpy as np
 
-rng = np.random.default_rng(42)
+rng = np.random.default_rng(42)  # fixed seed so the output is repeatable
 
 depth = np.arange(1000.0, 1200.0, 0.5)  # metres
 n = len(depth)
 
-# Zones: shale, water sand, hydrocarbon sand, shale, tight streak
 gr = np.zeros(n)
 rhob = np.zeros(n)
 nphi = np.zeros(n)
 rt = np.zeros(n)
 
+# Zones from top to bottom: shale, water sand, hydrocarbon sand, shale, tight streak, water sand
 for i, d in enumerate(depth):
-    if d < 1040:  # shale
+    if d < 1040:
         gr[i], rhob[i], nphi[i], rt[i] = 110, 2.55, 0.35, 2.0
-    elif d < 1080:  # water-bearing sand
+    elif d < 1080:
         gr[i], rhob[i], nphi[i], rt[i] = 40, 2.30, 0.22, 1.5
-    elif d < 1120:  # hydrocarbon-bearing sand
+    elif d < 1120:
         gr[i], rhob[i], nphi[i], rt[i] = 35, 2.25, 0.20, 40.0
-    elif d < 1150:  # shale
+    elif d < 1150:
         gr[i], rhob[i], nphi[i], rt[i] = 115, 2.58, 0.38, 2.5
-    elif d < 1165:  # tight streak
+    elif d < 1165:
         gr[i], rhob[i], nphi[i], rt[i] = 50, 2.55, 0.08, 20.0
-    else:  # water sand
+    else:
         gr[i], rhob[i], nphi[i], rt[i] = 45, 2.32, 0.21, 1.8
 
 # Add noise so it looks like real data
