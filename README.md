@@ -4,6 +4,10 @@ A Python and Streamlit tool that turns raw well log data (LAS files) into basic 
 
 ![Dashboard screenshot](docs/dashboard.png)
 
+**Live demo:** https://well-log-dashboard-e359abrufwxabijgkffthb.streamlit.app
+
+
+
 ## What it does
 
 1. Reads a LAS file with `lasio` (or uses the included sample)
